@@ -1,0 +1,65 @@
+<div class="products-page">
+  <nav class="navbar">
+    <div class="navbar-content">
+      <h1 class="brand">BiteHub</h1>
+      <div class="nav-buttons">
+        <button class="nav-btn" (click)="goToCart()">🛒 Cart</button>
+        <button class="nav-btn" (click)="goToOrders()">📦 Orders</button>
+        <button class="nav-btn logout" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="products-container">
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+    <div class="filter-section">
+      <label>Filter by Category:</label>
+      <select [(ngModel)]="selectedCategory" (change)="loadProducts()">
+        <option *ngFor="let category of getCategories()">{{ category }}</option>
+      </select>
+    </div>
+
+    <div *ngIf="loading" class="loading">Loading products...</div>
+
+    <div class="products-grid">
+      <div class="product-card" *ngFor="let product of getFilteredProducts()">
+        <div class="product-header">
+          <h3>{{ product.name }}</h3>
+          <span class="badge">{{ product.category }}</span>
+        </div>
+
+        <div class="product-details">
+          <p><strong>Brand:</strong> {{ product.brand }}</p>
+          <p><strong>Packaging:</strong> {{ product.packaging }}</p>
+          <p><strong>Stock:</strong> {{ product.stock }}</p>
+        </div>
+
+        <div class="product-footer">
+          <div class="price">₹{{ product.price }}</div>
+          <div class="action">
+            <input
+              type="number"
+              [(ngModel)]="quantities[product.id]"
+              min="1"
+              [max]="product.stock"
+              placeholder="Qty"
+              class="qty-input"
+            />
+            <button
+              class="btn-add"
+              (click)="addToCart(product)"
+              [disabled]="product.stock === 0"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="getFilteredProducts().length === 0" class="no-products">
+      No products found
+    </div>
+  </div>
+</div>

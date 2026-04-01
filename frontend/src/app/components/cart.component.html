@@ -1,0 +1,91 @@
+<div class="cart-page">
+  <nav class="navbar">
+    <div class="navbar-content">
+      <h1 class="brand">BiteHub - Cart</h1>
+      <div class="nav-buttons">
+        <button class="nav-btn" (click)="goBack()">← Back to Products</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="cart-container">
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+    <div *ngIf="loading" class="loading">Loading cart...</div>
+
+    <div *ngIf="!loading && cartItems.length === 0" class="empty-cart">
+      <p>Your cart is empty</p>
+      <button class="btn-continue" (click)="goBack()">Continue Shopping</button>
+    </div>
+
+    <div *ngIf="!loading && cartItems.length > 0" class="cart-content">
+      <div class="cart-items">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of cartItems">
+              <td>
+                <div *ngIf="getProduct(item.productId)" class="product-info">
+                  <strong>{{ getProduct(item.productId)?.name }}</strong>
+                  <small>{{ getProduct(item.productId)?.category }}</small>
+                </div>
+              </td>
+              <td>₹{{ getProduct(item.productId)?.price }}</td>
+              <td>
+                <input
+                  type="number"
+                  [(ngModel)]="item.quantity"
+                  min="1"
+                  (change)="updateQuantity(item.productId, item.quantity)"
+                  class="qty-input"
+                />
+              </td>
+              <td>₹{{ (getProduct(item.productId)?.price || 0) * item.quantity }}</td>
+              <td>
+                <button class="btn-remove" (click)="removeItem(item.productId)">
+                  Remove
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-card">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span>₹{{ getTotalPrice() }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery:</span>
+            <span>₹0</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total Amount:</span>
+            <span>₹{{ getTotalPrice() }}</span>
+          </div>
+          <button
+            class="btn-place-order"
+            (click)="placeOrder()"
+            [disabled]="placing"
+          >
+            {{ placing ? 'Placing Order...' : 'Place Order' }}
+          </button>
+          <button class="btn-continue" (click)="goBack()">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

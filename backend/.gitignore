@@ -1,0 +1,39 @@
+# Backend dependencies and build output
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+
+## Files
+[Bb]uild/
+[Dd]ebug/
+[Oo]bj/
+[Bb]in/
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+nuget.config
+
+## Environment files
+appsettings.local.json
+.env
+
+## IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Logs
+*.log

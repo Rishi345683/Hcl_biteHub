@@ -1,0 +1,63 @@
+<div class="orders-page">
+  <nav class="navbar">
+    <div class="navbar-content">
+      <h1 class="brand">BiteHub - Orders</h1>
+      <div class="nav-buttons">
+        <button class="nav-btn" (click)="goToProducts()">🛒 Continue Shopping</button>
+        <button class="nav-btn" (click)="goToCart()">🛒 Cart</button>
+        <button class="nav-btn logout" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="orders-container">
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+    <div *ngIf="loading" class="loading">Loading your orders...</div>
+
+    <div *ngIf="!loading && orders.length === 0" class="no-orders">
+      <p>You haven't placed any orders yet</p>
+      <button class="btn-shop" (click)="goToProducts()">Start Shopping</button>
+    </div>
+
+    <div *ngIf="!loading && orders.length > 0" class="orders-list">
+      <div class="order-card" *ngFor="let order of orders">
+        <div class="order-header">
+          <div>
+            <h3>Order #{{ order.id }}</h3>
+            <p class="order-date">{{ formatDate(order.createdAt) }}</p>
+          </div>
+          <div class="order-total">
+            <span class="amount">₹{{ order.totalAmount }}</span>
+          </div>
+        </div>
+
+        <div class="order-items">
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of order.orderItems">
+                <td>{{ getProductName(item.productId) }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.price }}</td>
+                <td>₹{{ item.price * item.quantity }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="order-footer">
+          <span class="total-label">Order Total:</span>
+          <span class="total-amount">₹{{ order.totalAmount }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
